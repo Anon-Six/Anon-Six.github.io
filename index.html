@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANANSI SIX // PORTFOLIO</title>
+<meta name="description" content="Anansi Six — Creative Dev · Graphiste 3D · IA Multimodale · Cybersécurité · Marseille">
+<meta property="og:title" content="ANANSI SIX // PORTFOLIO">
+<meta property="og:description" content="Creative Dev · Graphiste 3D · IA Multimodale · Cybersécurité · Marseille. Ils ont dit impossible — je l'ai fait.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@anon_six">
+<link rel="icon" href="assets/anon6-icon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="assets/anon6-icon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<canvas id="matrixCanvas"></canvas>
+<img id="brandLogo" src="assets/anon6-icon.ico" alt="ANON6">
+
+<div class="crt-overlay"></div>
+<div class="noise-overlay"></div>
+
+<div class="tick tl"></div>
+<div class="tick tr"></div>
+<div class="tick bl"></div>
+<div class="tick br"></div>
+
+<div class="hud hud-top">
+  <div class="brand"><span class="brand-dot"></span>SYSTEM // PORTFOLIO</div>
+  <nav class="nav">
+    <div class="nav-item active" data-section="0">PRÉSENTATION</div>
+    <div class="nav-item" data-section="1">SKILLS</div>
+    <div class="nav-item" data-section="2">PROJETS</div>
+    <div class="nav-item" data-section="3">MÉDIA</div>
+    <div class="nav-item" data-section="4">PARCOURS</div>
+    <div class="nav-item" data-section="5">AMBITION</div>
+    <div class="nav-item" data-section="6">HOBBIES</div>
+    <div class="nav-item" data-section="7">CONTACT</div>
+  </nav>
+</div>
+
+<div class="hint"><span class="key">←</span><span class="key">→</span> NAVIGUER · <span class="key">CLIC</span> RÉACTION</div>
+
+<div class="crumb">// <span class="now" id="crumbNow">PRÉSENTATION</span></div>
+
+<div class="content-card" data-screen-label="content" id="contentCard">
+  <button class="card-close" id="cardClose" aria-label="Close">×</button>
+  <div class="content-icon" id="cIcon">// PRESENTATION · CH.01</div>
+  <div class="content-title" id="cTitle">PRÉSENTATION</div>
+  <div class="content-sub" id="cSub">section 1 / 8</div>
+  <div class="content-items" id="cItems"></div>
+</div>
+<button class="toggle-details" id="toggleDetails">VOIR DÉTAILS <span class="chev">▼</span></button>
+
+<div class="section-index">
+  <div class="num" id="idxNum">01</div>
+  <div class="lbl" id="idxLbl">PRÉSENTATION</div>
+</div>
+
+<div class="controls">
+  <div class="arrow" id="prevBtn">◀</div>
+  <div class="section-tag" id="sectionTag">PRÉSENTATION</div>
+  <div class="arrow" id="nextBtn">▶</div>
+</div>
+
+<div class="socials">
+  <a class="social" href="https://github.com/Anon-Six" target="_blank" rel="noopener" title="GitHub">GH</a>
+  <a class="social" href="https://linkedin.com/in/anansi-marel-8b80743a8" target="_blank" rel="noopener" title="LinkedIn">LI</a>
+  <a class="social" href="https://instagram.com/anon_6ix" target="_blank" rel="noopener" title="Instagram">IG</a>
+  <a class="social" href="https://x.com/anon_six" target="_blank" rel="noopener" title="X / Twitter">X</a>
+</div>
+
+<div class="tweaks" id="tweaks">
+  <h4>// PALETTE</h4>
+  <div class="tweak-row">
+    <button data-pal="cyan">CYAN</button>
+    <button data-pal="mint">MINT</button>
+    <button data-pal="acid">ACID</button>
+  </div>
+</div>
+
+<div class="boot" id="boot">
+  <div class="boot-title">SYSTEM // BOOT</div>
+  <div class="boot-bar"><div class="boot-bar-fill" id="bootBar"></div></div>
+  <div class="boot-log" id="bootLog">// INITIALIZING</div>
+</div>
+
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<script>
+window.__TWEAKS = /*EDITMODE-BEGIN*/{
+  "palette": "cyan"
+}/*EDITMODE-END*/;
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/matrix.js"></script>
+<script src="js/anansibot.js"></script>
+</body>
+</html>
