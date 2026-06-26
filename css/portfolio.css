@@ -517,14 +517,91 @@ html, body {
   box-shadow: var(--glow);
 }
 
-/* responsive */
+/* ═══════════════════ MOBILE ═══════════════════ */
 @media (max-width: 720px) {
-  :root { --hud-pad: 14px; }
+  :root { --hud-pad: 12px; }
+
+  /* Curseur auto sur touch — cursor:none cause des bugs */
+  html, body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+
+  /* Logo — réduit */
+  #brandLogo { width: 36px; height: 36px; top: 10px; left: 10px; }
+
+  /* Top bar — compact */
+  .hud-top { padding: 10px var(--hud-pad); min-height: 50px; }
+  .brand { padding-left: 44px; font-size: 10px; letter-spacing: 2px; gap: 6px; }
+
+  /* Nav desktop masquée — navigation via swipe + flèches */
   .nav { display: none; }
-  .content-card { width: 88vw; padding: 20px; }
-  .content-title { font-size: 20px; }
-  .section-index .num { font-size: 64px; }
-  .socials { display: none; }
-  .hint { display: none; }
-  .crumb { top: 50px; }
+
+  /* Liens sociaux — repositionnés en haut à droite */
+  .socials {
+    display: flex !important;
+    position: fixed;
+    top: 10px;
+    right: var(--hud-pad);
+    bottom: auto;
+    gap: 4px;
+    z-index: 50;
+  }
+  .social { font-size: 7px; padding: 5px 8px; letter-spacing: 1px; }
+
+  /* Breadcrumb */
+  .crumb { top: 52px; font-size: 9px; letter-spacing: 1px; }
+
+  /* Coins décoratifs — réduits */
+  .tick { width: 14px; height: 14px; }
+  .tick.tl { top: 6px; left: 6px; }
+  .tick.tr { top: 6px; right: 6px; }
+  .tick.bl { bottom: 6px; left: 6px; }
+  .tick.br { bottom: 6px; right: 6px; }
+
+  /* Numéro de section — compact */
+  .section-index { bottom: 102px; }
+  .section-index .num { font-size: 46px; letter-spacing: 2px; }
+  .section-index .lbl { font-size: 9px; letter-spacing: 2px; margin-top: 2px; }
+
+  /* Bouton "Voir détails" — au-dessus des contrôles */
+  .toggle-details { bottom: 76px; font-size: 9px; padding: 7px 14px; letter-spacing: 2px; }
+
+  /* Flèches de navigation — touch-friendly */
+  .controls { bottom: 18px; gap: 14px; }
+  .arrow {
+    width: 48px; height: 48px; font-size: 15px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .arrow::before { inset: -4px; }
+  .section-tag { font-size: 9px; letter-spacing: 2px; min-width: 90px; }
+
+  /* Carte de contenu — pleine largeur, scrollable */
+  .content-card {
+    width: 94vw;
+    padding: 20px 14px 16px;
+    max-height: 62vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .content-title { font-size: 18px; letter-spacing: 2px; }
+  .content-sub { font-size: 10px; margin-bottom: 14px; }
+  .content-icon { font-size: 8px; margin-bottom: 12px; margin-left: 22px; }
+  .content-item { font-size: 11px; padding: 7px 10px; line-height: 1.5; }
+  .card-close { top: 10px; right: 12px; }
+
+  /* Hint — masqué */
+  .hint { display: none !important; }
+
+  /* Panel tweaks — réduit */
+  .tweaks { right: var(--hud-pad); width: 180px; }
+}
+
+/* ─── Très petits écrans (< 400px) ─── */
+@media (max-width: 400px) {
+  .section-index .num { font-size: 36px; }
+  .content-card { width: 96vw; padding: 16px 12px; max-height: 56vh; }
+  .content-title { font-size: 16px; }
+  .content-item { font-size: 10px; }
+  .socials { gap: 3px; }
+  .social { font-size: 6px; padding: 5px 7px; }
 }
